@@ -196,22 +196,22 @@ export default function PortfolioClient() {
       </AnimatePresence>
 
       <main>
-        {/* HERO SECTION — Full-bleed Half-Left Dotted 3D Globe */}
+        {/* HERO SECTION — Full-bleed Half-Left Hollow Dotted 3D Globe */}
         <section
           id="overview"
-          className="relative overflow-hidden bg-white py-8 sm:py-12 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-16"
+          className="relative overflow-hidden bg-white pb-10 pt-6 sm:pb-14 sm:pt-10 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-16"
         >
-          {/* Giant Tilted Dotted 3D Globe emerging from the left (square aspect-ratio so never egg-shaped!) */}
-          <div className="pointer-events-auto -ml-20 -mt-10 mb-2 aspect-square h-[310px] w-[310px] sm:-ml-24 sm:-mt-12 sm:h-[400px] sm:w-[400px] lg:absolute lg:-left-[230px] lg:top-1/2 lg:mb-0 lg:ml-0 lg:mt-0 lg:h-[700px] lg:w-[700px] lg:-translate-y-1/2 xl:-left-[180px] xl:h-[780px] xl:w-[780px]">
+          {/* Giant Tilted Hollow Dotted 3D Globe emerging from the left (interactive on all devices) */}
+          <div className="pointer-events-auto absolute -left-[145px] -top-6 aspect-square h-[360px] w-[360px] sm:-left-[165px] sm:-top-8 sm:h-[460px] sm:w-[460px] lg:-left-[230px] lg:top-1/2 lg:h-[700px] lg:w-[700px] lg:-translate-y-1/2 xl:-left-[170px] xl:h-[780px] xl:w-[780px]">
             <GlobalFootprintGlobe selectedHub={selectedHub} onSelectHub={setSelectedHub} />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 md:px-10">
+          <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pt-[215px] sm:pt-[250px] md:px-10 lg:pt-0">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-3xl bg-white/80 backdrop-blur-[2px] lg:ml-auto lg:w-[58%] lg:bg-white/70 lg:p-4 xl:w-[54%]"
+              className="rounded-3xl bg-white/85 p-3 backdrop-blur-[3px] lg:ml-auto lg:w-[58%] lg:bg-white/75 lg:p-4 xl:w-[54%]"
             >
               <h1 className="mb-4 font-display text-[3.4rem] leading-[0.9] tracking-[-0.03em] sm:text-[4.6rem] lg:text-[5.4rem]">
                 <span className="block">Bhuban</span>

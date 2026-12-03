@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useRef } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { Line, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { HUB_DATA, HubKey } from "../lib/data";
@@ -19,7 +19,7 @@ function latLonToVector3(lat: number, lon: number, radius: number): THREE.Vector
 function createArcPoints(start: THREE.Vector3, end: THREE.Vector3, radius: number, segments = 64) {
   const pts: THREE.Vector3[] = [];
   const angle = start.angleTo(end);
-  const peak = Math.min(0.32, 0.1 + angle * 0.11);
+  const peak = Math.min(0.34, 0.12 + angle * 0.12);
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
     const p = new THREE.Vector3().lerpVectors(start, end, t).normalize();
@@ -30,7 +30,13 @@ function createArcPoints(start: THREE.Vector3, end: THREE.Vector3, radius: numbe
   return pts;
 }
 
-function AppleDottedContinents({ radius }: { radius: number }) {
+function HollowDottedContinents({
+  radius,
+  hoverPointRef,
+}: {
+  radius: number;
+  hoverPointRef: React.MutableRefObject<THREE.Vector3>;
+}) {
   const { gl } = useThree();
   const dpr = gl.getPixelRatio();
 
@@ -52,42 +58,54 @@ function AppleDottedContinents({ radius }: { radius: number }) {
       new THREE.ShaderMaterial({
         uniforms: {
           uPixelRatio: { value: dpr },
-          uColorCore: { value: new THREE.Color("#B88B14") },
-          uColorLight: { value: new THREE.Color("#E5C13A") },
+          uHover: { value: new THREE.Vector3(99, 99, 99) },
+          uColorFront: { value: new THREE.Color("#B8890A") },
+          uColorBright: { value: new THREE.Color("#FACC15") },
+          uColorBack: { value: new THREE.Color("#E5D59B") },
         },
         vertexShader: `
           uniform float uPixelRatio;
+          uniform vec3 uHover;
           varying float vFacing;
-          varying float vLight;
+          varying float vHoverGlow;
           void main() {
             vec4 worldPos = modelMatrix * vec4(position, 1.0);
             vec3 worldNormal = normalize(mat3(modelMatrix) * normalize(position));
             vec3 viewDir = normalize(cameraPosition - worldPos.xyz);
             vFacing = dot(worldNormal, viewDir);
-            vec3 lightDir = normalize(vec3(-0.6, 0.7, 0.8));
-            vLight = clamp(dot(worldNormal, lightDir) * 0.5 + 0.5, 0.0, 1.0);
+
+            float distToHover = distance(worldPos.xyz, uHover);
+            vHoverGlow = smoothstep(0.65, 0.0, distToHover);
+
+            // Front dots are larger; back-hemisphere hollow dots are smaller & delicate
+            float baseSize = mix(1.75, 2.95, smoothstep(-0.2, 0.5, vFacing));
+            float hoverBoost = vHoverGlow * 1.9;
 
             vec4 mvPosition = viewMatrix * worldPos;
             gl_Position = projectionMatrix * mvPosition;
-            gl_PointSize = (2.7 * uPixelRatio) * (5.2 / -mvPosition.z);
+            gl_PointSize = ((baseSize + hoverBoost) * uPixelRatio) * (5.2 / -mvPosition.z);
           }
         `,
         fragmentShader: `
-          uniform vec3 uColorCore;
-          uniform vec3 uColorLight;
+          uniform vec3 uColorFront;
+          uniform vec3 uColorBright;
+          uniform vec3 uColorBack;
           varying float vFacing;
-          varying float vLight;
+          varying float vHoverGlow;
           void main() {
             float d = length(gl_PointCoord - vec2(0.5));
             if (d > 0.5) discard;
 
-            float circle = 1.0 - smoothstep(0.32, 0.5, d);
-            // Smooth Apple-style fade into white on the back & limb
-            float alpha = smoothstep(-0.05, 0.58, vFacing) * circle * 0.92;
-            if (alpha < 0.01) discard;
+            float circle = 1.0 - smoothstep(0.30, 0.5, d);
 
-            vec3 col = mix(uColorCore, uColorLight, vLight);
-            gl_FragColor = vec4(col, alpha);
+            // Hollow Earth effect: front dots crisp (0.95), back dots faintly visible through hollow center (0.18)
+            float frontMask = smoothstep(-0.15, 0.35, vFacing);
+            float alpha = mix(0.18, 0.94, frontMask) * circle;
+
+            vec3 baseCol = mix(uColorBack, uColorFront, frontMask);
+            vec3 finalCol = mix(baseCol, uColorBright, clamp(vHoverGlow * 0.9, 0.0, 1.0));
+
+            gl_FragColor = vec4(finalCol, alpha);
           }
         `,
         transparent: true,
@@ -95,6 +113,10 @@ function AppleDottedContinents({ radius }: { radius: number }) {
       }),
     [dpr]
   );
+
+  useFrame(() => {
+    material.uniforms.uHover.value.lerp(hoverPointRef.current, 0.2);
+  });
 
   return <points geometry={geometry} material={material} />;
 }
@@ -119,8 +141,8 @@ function SignalPulse({
 
   return (
     <mesh ref={meshRef}>
-      <sphereGeometry args={[0.028, 14, 14]} />
-      <meshBasicMaterial color="#EAB308" />
+      <sphereGeometry args={[0.032, 14, 14]} />
+      <meshBasicMaterial color="#FACC15" />
     </mesh>
   );
 }
@@ -142,21 +164,21 @@ function PulsingBeacon({
 
   useFrame(({ clock }) => {
     if (!ringRef.current) return;
-    const t = (clock.getElapsedTime() * 0.75) % 1;
-    const scale = 1 + t * 1.8;
+    const t = (clock.getElapsedTime() * 0.8) % 1;
+    const scale = 1 + t * 1.9;
     ringRef.current.scale.set(scale, scale, 1);
     const mat = ringRef.current.material as THREE.MeshBasicMaterial;
-    mat.opacity = (1 - t) * (isSelected ? 0.75 : 0.35);
+    mat.opacity = (1 - t) * (isSelected ? 0.85 : 0.4);
   });
 
   return (
     <group position={position} quaternion={quat}>
       <mesh ref={ringRef}>
-        <ringGeometry args={[0.036, 0.055, 32]} />
+        <ringGeometry args={[0.04, 0.062, 32]} />
         <meshBasicMaterial
-          color={isSelected ? "#B58900" : "#D4AF37"}
+          color={isSelected ? "#B58900" : "#EAB308"}
           transparent
-          opacity={0.5}
+          opacity={0.55}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -164,7 +186,7 @@ function PulsingBeacon({
   );
 }
 
-function DottedGlobeScene({
+function HollowGlobeScene({
   selectedHub,
   onSelectHub,
 }: {
@@ -172,7 +194,8 @@ function DottedGlobeScene({
   onSelectHub: (k: HubKey) => void;
 }) {
   const spinRef = useRef<THREE.Group>(null);
-  const radius = 1.68;
+  const hoverPointRef = useRef(new THREE.Vector3(99, 99, 99));
+  const radius = 1.72;
 
   const hubPositions = useMemo(() => {
     return (Object.keys(HUB_DATA) as HubKey[]).map((key) => ({
@@ -194,51 +217,64 @@ function DottedGlobeScene({
 
   useFrame((_, delta) => {
     if (spinRef.current) {
-      spinRef.current.rotation.y += delta * 0.085;
+      spinRef.current.rotation.y += delta * 0.09;
     }
   });
 
+  const handlePointerMove = (e: ThreeEvent<PointerEvent>) => {
+    hoverPointRef.current.copy(e.point);
+  };
+
+  const handlePointerOut = () => {
+    hoverPointRef.current.set(99, 99, 99);
+  };
+
   return (
-    /* Tilted axis matching Apple editorial globe aesthetic */
-    <group rotation={[0.22, 0, -0.26]}>
-      {/* Delicate sweeping golden orbital hairline */}
+    <group rotation={[0.2, 0, -0.25]}>
+      {/* Sweeping golden orbital hairline */}
       <mesh rotation={[1.38, 0.25, 0]}>
-        <torusGeometry args={[radius + 0.16, 0.0032, 12, 140]} />
-        <meshBasicMaterial color="#D4AF37" transparent opacity={0.42} />
+        <torusGeometry args={[radius + 0.18, 0.0035, 12, 140]} />
+        <meshBasicMaterial color="#D4AF37" transparent opacity={0.45} />
       </mesh>
 
-      <group ref={spinRef} rotation={[0, -2.35, 0]}>
-        {/* Pure white soft-lit inner sphere for crisp contrast & depth */}
-        <mesh>
-          <sphereGeometry args={[radius - 0.015, 64, 64]} />
-          <meshStandardMaterial color="#FFFFFF" roughness={0.96} metalness={0.0} />
+      <group ref={spinRef} rotation={[0, -2.3, 0]}>
+        {/* Invisible raycast sphere so pointer hover ripples across the hollow globe */}
+        <mesh onPointerMove={handlePointerMove} onPointerOut={handlePointerOut}>
+          <sphereGeometry args={[radius, 32, 32]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
 
-        {/* 6,628 Anti-Aliased Fading Continent Micro-Dots */}
-        <AppleDottedContinents radius={radius} />
+        {/* Hollow Dotted Continents (NO solid sphere inside!) */}
+        <HollowDottedContinents radius={radius} hoverPointRef={hoverPointRef} />
 
-        {/* Subtle Great-Circle Arcs + Animated Pulses */}
+        {/* Great-Circle Arcs + Animated Pulses */}
         {arcs.map((pts, idx) => (
           <React.Fragment key={idx}>
             <Line
               points={pts}
               color="#CA9A04"
-              lineWidth={1.6}
+              lineWidth={1.8}
               transparent
-              opacity={0.65}
+              opacity={0.75}
             />
-            <SignalPulse points={pts} speed={idx === 0 ? 0.22 : 0.28} offset={idx * 0.45} />
+            <SignalPulse points={pts} speed={idx === 0 ? 0.24 : 0.3} offset={idx * 0.45} />
           </React.Fragment>
         ))}
 
-        {/* Clean Pulsing Beacons (clickable) */}
+        {/* Interactive Hub Beacons (click to select hub) */}
         {hubPositions.map((hub) => {
           const isSelected = selectedHub === hub.key;
           return (
             <React.Fragment key={hub.key}>
               <PulsingBeacon position={hub.pos} isSelected={isSelected} />
-              <mesh position={hub.pos} onClick={() => onSelectHub(hub.key)}>
-                <sphereGeometry args={[isSelected ? 0.048 : 0.036, 16, 16]} />
+              <mesh
+                position={hub.pos}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectHub(hub.key);
+                }}
+              >
+                <sphereGeometry args={[isSelected ? 0.055 : 0.04, 16, 16]} />
                 <meshBasicMaterial color={isSelected ? "#B58900" : "#141712"} />
               </mesh>
             </React.Fragment>
@@ -257,21 +293,19 @@ export default function GlobalFootprintGlobe({
   onSelectHub: (k: HubKey) => void;
 }) {
   return (
-    <div className="aspect-square h-full w-full">
+    <div className="aspect-square h-full w-full cursor-grab active:cursor-grabbing">
       <Canvas
         camera={{ position: [0, 0, 5.4], fov: 38 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={1.6} />
-        <directionalLight position={[-4, 5, 5]} intensity={0.7} color="#FFFBEB" />
-        <DottedGlobeScene selectedHub={selectedHub} onSelectHub={onSelectHub} />
+        <HollowGlobeScene selectedHub={selectedHub} onSelectHub={onSelectHub} />
         <OrbitControls
           enableZoom={false}
           enablePan={false}
           enableDamping
           dampingFactor={0.06}
-          rotateSpeed={0.45}
+          rotateSpeed={0.55}
         />
       </Canvas>
     </div>
