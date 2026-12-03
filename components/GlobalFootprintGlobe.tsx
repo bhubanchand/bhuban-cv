@@ -33,7 +33,7 @@ function SignalPulse({
   points,
   speed = 0.28,
   offset = 0,
-  color = "#65A30D",
+  color = "#B58900",
 }: {
   points: THREE.Vector3[];
   speed?: number;
@@ -99,7 +99,7 @@ function AtmosphereHalo({ radius }: { radius: number }) {
     () =>
       new THREE.ShaderMaterial({
         uniforms: {
-          uColor: { value: new THREE.Color("#A3E635") },
+          uColor: { value: new THREE.Color("#FACC15") },
         },
         vertexShader: `
           varying vec3 vNormal;
@@ -183,7 +183,7 @@ function TexturedGlobe({
       {/* Subtle Orbital Ring */}
       <mesh ref={orbitRingRef} rotation={[1.25, 0.35, 0]}>
         <torusGeometry args={[radius + 0.24, 0.004, 12, 120]} />
-        <meshBasicMaterial color="#84CC16" transparent opacity={0.32} />
+        <meshBasicMaterial color="#EAB308" transparent opacity={0.32} />
       </mesh>
 
       <group ref={groupRef} rotation={[0.22, -2.35, 0]}>
@@ -202,7 +202,7 @@ function TexturedGlobe({
           <React.Fragment key={idx}>
             <Line
               points={pts}
-              color="#65A30D"
+              color="#B58900"
               lineWidth={2.2}
               transparent
               opacity={0.82}
@@ -211,7 +211,7 @@ function TexturedGlobe({
               points={pts}
               speed={idx === 0 ? 0.26 : 0.34}
               offset={idx * 0.45}
-              color="#84CC16"
+              color="#EAB308"
             />
           </React.Fragment>
         ))}
@@ -219,7 +219,7 @@ function TexturedGlobe({
         {/* Interactive Hub Markers */}
         {hubPositions.map((hub) => {
           const isSelected = selectedHub === hub.key;
-          const color = isSelected ? "#65A30D" : "#4D7C0F";
+          const color = isSelected ? "#B58900" : "#8F6B00";
           const labelPos = hub.pos.clone().normalize().multiplyScalar(radius + 0.17);
 
           return (
@@ -239,8 +239,8 @@ function TexturedGlobe({
                   onClick={() => onSelectHub(hub.key)}
                   className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold shadow-sm transition-all ${
                     isSelected
-                      ? "scale-105 border-[#65A30D] bg-[#65A30D] text-white"
-                      : "border-[#141712]/15 bg-white/95 text-[#141712] hover:border-[#65A30D]"
+                      ? "scale-105 border-[#B58900] bg-[#B58900] text-white"
+                      : "border-[#141712]/15 bg-white/95 text-[#141712] hover:border-[#B58900]"
                   }`}
                 >
                   {hub.label}

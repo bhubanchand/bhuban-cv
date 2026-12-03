@@ -74,18 +74,18 @@ export default function PortfolioClient() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#FFFFFF] text-[#141712] selection:bg-[#65A30D]/15 selection:text-[#65A30D]">
+    <div id="top" className="min-h-screen bg-[#FFFFFF] text-[#141712] selection:bg-[#B58900]/15 selection:text-[#B58900]">
       {/* Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#65A30D] to-[#A3E635]"
+        className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#B58900] to-[#FACC15]"
       />
 
       {/* Sticky Header */}
       <header className="sticky top-0 z-40 h-[72px] border-b border-[#141712]/10 bg-[#FFFFFF]/85 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-5 md:px-10">
           <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#141712] font-display text-base text-[#FFFFFF] transition-colors hover:bg-[#65A30D]">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#141712] font-display text-base text-[#FFFFFF] transition-colors hover:bg-[#B58900]">
               BC
             </span>
             <span className="text-[15px]">Bhuban Chand</span>
@@ -111,7 +111,7 @@ export default function PortfolioClient() {
 
           <div className="flex items-center gap-2">
             <span className="hidden items-center gap-2 rounded-full border border-[#141712]/10 bg-white px-3 py-1.5 text-xs font-medium text-[#4A5243] md:inline-flex">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#65A30D]" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#B58900]" />
               Remote · India
             </span>
             <a
@@ -127,7 +127,7 @@ export default function PortfolioClient() {
               href="/assets/Bhuban-Chand-CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full bg-[#141712] px-3.5 py-1.5 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#65A30D] md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-[#141712] px-3.5 py-1.5 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#B58900] md:inline-flex"
             >
               <FileDown className="h-3.5 w-3.5" />
               <span>PDF</span>
@@ -168,7 +168,7 @@ export default function PortfolioClient() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center gap-4 border-b border-[#141712]/10 py-3.5 font-display text-2xl"
                 >
-                  <span className="font-mono text-xs text-[#65A30D]">{num}</span>
+                  <span className="font-mono text-xs text-[#B58900]">{num}</span>
                   <span>{label}</span>
                 </a>
               ))}
@@ -178,7 +178,7 @@ export default function PortfolioClient() {
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#65A30D] py-3.5 text-sm font-semibold text-white"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#B58900] py-3.5 text-sm font-semibold text-white"
               >
                 Connect on LinkedIn <ArrowUpRight className="h-4 w-4" />
               </a>
@@ -205,13 +205,13 @@ export default function PortfolioClient() {
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#141712]/12 bg-white px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-[#141712]">
-                <span className="h-2 w-2 rounded-full bg-[#65A30D]" />
+                <span className="h-2 w-2 rounded-full bg-[#B58900]" />
                 AVAILABLE FOR STRATEGIC GROWTH · INDIA · REMOTE
               </div>
 
               <h1 className="mb-5 font-display text-[3.5rem] leading-[0.9] tracking-[-0.03em] sm:text-[4.6rem] lg:text-[5.5rem]">
                 <span className="block">Bhuban</span>
-                <span className="mt-[-0.18em] block pl-2 font-script text-[1.15em] font-normal tracking-normal text-[#65A30D]">
+                <span className="mt-[-0.18em] block pl-2 font-script text-[1.15em] font-normal tracking-normal text-[#B58900]">
                   Chand
                 </span>
               </h1>
@@ -235,15 +235,15 @@ export default function PortfolioClient() {
               {/* Promoted Key Stats */}
               <div className="mb-7 grid grid-cols-3 gap-3 rounded-2xl border border-[#141712]/12 bg-white p-4 shadow-sm">
                 <div className="border-r border-[#141712]/10 pr-2">
-                  <div className="font-display text-2xl font-medium text-[#65A30D] sm:text-[28px]">28+</div>
+                  <div className="font-display text-2xl font-medium text-[#B58900] sm:text-[28px]">28+</div>
                   <div className="mt-0.5 text-xs text-[#4A5243]">Countries Reached</div>
                 </div>
                 <div className="border-r border-[#141712]/10 px-2">
-                  <div className="font-display text-2xl font-medium text-[#65A30D] sm:text-[28px]">3</div>
+                  <div className="font-display text-2xl font-medium text-[#B58900] sm:text-[28px]">3</div>
                   <div className="mt-0.5 text-xs text-[#4A5243]">Continents Active</div>
                 </div>
                 <div className="pl-2">
-                  <div className="font-display text-2xl font-medium text-[#65A30D] sm:text-[28px]">56+</div>
+                  <div className="font-display text-2xl font-medium text-[#B58900] sm:text-[28px]">56+</div>
                   <div className="mt-0.5 text-xs text-[#4A5243]">Certifications</div>
                 </div>
               </div>
@@ -253,7 +253,7 @@ export default function PortfolioClient() {
                   href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-[10px] bg-[#65A30D] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#65A30D]/25 transition-all hover:-translate-y-0.5 hover:bg-[#4D7C0F]"
+                  className="inline-flex items-center gap-2.5 rounded-[10px] bg-[#B58900] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#B58900]/25 transition-all hover:-translate-y-0.5 hover:bg-[#8F6B00]"
                 >
                   <span>Connect on LinkedIn</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -280,7 +280,7 @@ export default function PortfolioClient() {
                   GLOBAL FOOTPRINT
                 </span>
                 <div className="relative mx-auto mt-3 h-px w-3/4 bg-[#141712]/12">
-                  <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#65A30D]" />
+                  <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B58900]" />
                 </div>
               </div>
 
@@ -306,17 +306,17 @@ export default function PortfolioClient() {
               </div>
 
               {/* Current Role Banner */}
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#65A30D]/15 bg-[#65A30D]/[0.065] px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#B58900]/15 bg-[#B58900]/[0.065] px-3.5 py-2.5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#65A30D]/20 bg-white text-[#65A30D]">
+                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#B58900]/20 bg-white text-[#B58900]">
                     <Briefcase className="h-4 w-4" />
                   </div>
                   <p className="truncate text-xs text-[#141712] sm:text-[13px]">
-                    <strong className="mr-1 font-semibold text-[#65A30D]">{hub.prefix}</strong>
+                    <strong className="mr-1 font-semibold text-[#B58900]">{hub.prefix}</strong>
                     <span>{hub.org}</span>
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full border border-[#65A30D]/20 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#65A30D]">
+                <span className="shrink-0 rounded-full border border-[#B58900]/20 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#B58900]">
                   {hub.status}
                 </span>
               </div>
@@ -346,7 +346,7 @@ export default function PortfolioClient() {
             ].map((item, i) => (
               <React.Fragment key={i}>
                 <span>{item}</span>
-                <span className="text-[#65A30D]">✦</span>
+                <span className="text-[#B58900]">✦</span>
               </React.Fragment>
             ))}
           </div>
@@ -357,7 +357,7 @@ export default function PortfolioClient() {
           <div className="mx-auto max-w-[1200px] px-5 md:px-10">
             <div className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#65A30D]">
+                <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#B58900]">
                   01 / GROWTH PILLARS
                 </span>
                 <h2 className="font-display text-3xl tracking-tight sm:text-[2.6rem]">
@@ -372,11 +372,11 @@ export default function PortfolioClient() {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               <motion.article
                 whileHover={{ y: -4 }}
-                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#65A30D] bg-white p-6 shadow-sm lg:col-span-2"
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#B58900] bg-white p-6 shadow-sm lg:col-span-2"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#65A30D]/10 text-[#65A30D]">
+                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#B58900]/10 text-[#B58900]">
                       <Globe className="h-4 w-4" />
                     </span>
                     <Badge variant="live">Agtech · Global</Badge>
@@ -395,11 +395,11 @@ export default function PortfolioClient() {
 
               <motion.article
                 whileHover={{ y: -4 }}
-                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#65A30D] bg-white p-6 shadow-sm"
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#B58900] bg-white p-6 shadow-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#65A30D]/10 text-[#65A30D]">
+                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#B58900]/10 text-[#B58900]">
                       <TrendingUp className="h-4 w-4" />
                     </span>
                     <Badge variant="accent">Fintech &amp; IT</Badge>
@@ -416,11 +416,11 @@ export default function PortfolioClient() {
 
               <motion.article
                 whileHover={{ y: -4 }}
-                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#84CC16] bg-white p-6 shadow-sm"
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#EAB308] bg-white p-6 shadow-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#84CC16]/10 text-[#84CC16]">
+                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#EAB308]/10 text-[#EAB308]">
                       <Shield className="h-4 w-4" />
                     </span>
                     <Badge variant="gold">Security SaaS</Badge>
@@ -440,13 +440,13 @@ export default function PortfolioClient() {
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#141712] bg-[#141712] p-6 text-[#FFFFFF] shadow-sm transition-colors hover:border-[#65A30D] lg:col-span-2"
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-[#141712] bg-[#141712] p-6 text-[#FFFFFF] shadow-sm transition-colors hover:border-[#B58900] lg:col-span-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-[#BEF264]/15 px-3 py-1 font-mono text-[11px] tracking-widest text-[#BEF264]">
+                  <span className="rounded-full bg-[#FDE047]/15 px-3 py-1 font-mono text-[11px] tracking-widest text-[#FDE047]">
                     PUBLIC VOICE
                   </span>
-                  <span className="text-sm font-semibold text-[#BEF264]">Visit LinkedIn ↗</span>
+                  <span className="text-sm font-semibold text-[#FDE047]">Visit LinkedIn ↗</span>
                 </div>
                 <h3 className="font-display text-2xl font-medium">
                   B2B Growth, Search Strategy &amp; Pipeline Thinking
@@ -460,11 +460,11 @@ export default function PortfolioClient() {
         </section>
 
         {/* EXPERIENCE TIMELINE */}
-        <section id="experience" className="border-y border-[#141712]/12 bg-[#F7FBE8] py-14 md:py-20">
+        <section id="experience" className="border-y border-[#141712]/12 bg-[#FEFCE8] py-14 md:py-20">
           <div className="mx-auto max-w-[1200px] px-5 md:px-10">
             <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#65A30D]">
+                <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#B58900]">
                   02 / EXPERIENCE
                 </span>
                 <h2 className="font-display text-3xl tracking-tight sm:text-[2.6rem]">
@@ -504,7 +504,7 @@ export default function PortfolioClient() {
                 <button
                   type="button"
                   onClick={() => setActiveSkill(null)}
-                  className="ml-auto shrink-0 rounded-full border border-[#65A30D] bg-[#65A30D]/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#65A30D]"
+                  className="ml-auto shrink-0 rounded-full border border-[#B58900] bg-[#B58900]/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#B58900]"
                 >
                   Clear skill highlight ×
                 </button>
@@ -529,12 +529,12 @@ export default function PortfolioClient() {
                       style={{
                         background: `linear-gradient(135deg, rgba(${exp.brandRgb}, 0.03), rgba(${exp.brandRgb}, 0.03)), #ffffff`,
                         borderColor: isHighlighted
-                          ? "#65A30D"
+                          ? "#B58900"
                           : `rgba(${exp.brandRgb}, 0.16)`,
                       }}
                       className={`rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md sm:p-7 ${
-                        exp.current ? "border-l-4 border-l-[#65A30D]" : ""
-                      } ${isHighlighted ? "ring-2 ring-[#65A30D]/30" : ""}`}
+                        exp.current ? "border-l-4 border-l-[#B58900]" : ""
+                      } ${isHighlighted ? "ring-2 ring-[#B58900]/30" : ""}`}
                     >
                       <div className="mb-4 flex flex-col justify-between gap-3 border-b border-[#141712]/10 pb-4 sm:flex-row sm:items-start">
                         <div className="flex items-start gap-3.5">
@@ -569,7 +569,7 @@ export default function PortfolioClient() {
                           <div className="text-sm font-semibold text-[#141712] sm:text-base">
                             {exp.role}
                           </div>
-                          <time className="font-mono text-xs text-[#65A30D]">{exp.dates}</time>
+                          <time className="font-mono text-xs text-[#B58900]">{exp.dates}</time>
                         </div>
                       </div>
 
@@ -578,7 +578,7 @@ export default function PortfolioClient() {
                           {exp.bullets.map((bullet, idx) => (
                             <li
                               key={idx}
-                              className="relative pl-4 text-sm leading-relaxed text-[#4A5243] before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-[#65A30D]"
+                              className="relative pl-4 text-sm leading-relaxed text-[#4A5243] before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-[#B58900]"
                             >
                               {bullet}
                             </li>
@@ -594,7 +594,7 @@ export default function PortfolioClient() {
                         <div className="relative space-y-3.5 pl-4 before:absolute before:bottom-2 before:left-1 before:top-2 before:w-px before:bg-[#141712]/12">
                           {exp.ladder.map((step, i) => (
                             <div key={i} className="relative">
-                              <span className="absolute -left-[15px] top-1.5 h-2 w-2 rounded-full border-2 border-[#65A30D] bg-white" />
+                              <span className="absolute -left-[15px] top-1.5 h-2 w-2 rounded-full border-2 border-[#B58900] bg-white" />
                               <div className="flex flex-wrap items-baseline justify-between gap-2">
                                 <h4 className="text-sm font-semibold text-[#141712]">{step.role}</h4>
                                 <span className="font-mono text-[11px] text-[#6D7665]">{step.date}</span>
@@ -632,7 +632,7 @@ export default function PortfolioClient() {
           <div className="mx-auto max-w-[1200px] px-5 md:px-10">
             <div className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#65A30D]">
+                <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#B58900]">
                   03 / CAPABILITIES
                 </span>
                 <h2 className="font-display text-3xl tracking-tight sm:text-[2.6rem]">
@@ -680,15 +680,15 @@ export default function PortfolioClient() {
                     onClick={() => handleSkillClick(key)}
                     className={`flex flex-col rounded-2xl border bg-white p-6 text-left shadow-sm transition-all ${
                       selected
-                        ? "border-2 border-[#65A30D] bg-[#65A30D]/[0.03] shadow-md"
-                        : "border-[#141712]/12 hover:border-[#65A30D]"
+                        ? "border-2 border-[#B58900] bg-[#B58900]/[0.03] shadow-md"
+                        : "border-[#141712]/12 hover:border-[#B58900]"
                     }`}
                   >
                     <div
                       className={`mb-4 grid h-11 w-11 place-items-center rounded-xl transition-colors ${
                         selected
-                          ? "bg-[#65A30D] text-white"
-                          : "bg-[#65A30D]/10 text-[#65A30D]"
+                          ? "bg-[#B58900] text-white"
+                          : "bg-[#B58900]/10 text-[#B58900]"
                       }`}
                     >
                       <Icon className="h-5 w-5" />
@@ -716,11 +716,11 @@ export default function PortfolioClient() {
         </section>
 
         {/* CREDENTIALS SECTION (With Official Brand Logos + Clean Expandable Archive) */}
-        <section id="credentials" className="border-y border-[#141712]/12 bg-[#F7FBE8] py-14 md:py-20">
+        <section id="credentials" className="border-y border-[#141712]/12 bg-[#FEFCE8] py-14 md:py-20">
           <div className="mx-auto max-w-[1200px] px-5 md:px-10">
             <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#65A30D]">
+                <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#B58900]">
                   04 / CREDENTIALS
                 </span>
                 <h2 className="font-display text-3xl tracking-tight sm:text-[2.6rem]">
@@ -768,7 +768,7 @@ export default function PortfolioClient() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     whileHover={{ y: -3 }}
-                    className="group flex flex-col justify-between gap-4 rounded-2xl border border-[#141712]/12 bg-white p-5 shadow-sm transition-shadow hover:border-[#65A30D]/40 hover:shadow-md"
+                    className="group flex flex-col justify-between gap-4 rounded-2xl border border-[#141712]/12 bg-white p-5 shadow-sm transition-shadow hover:border-[#B58900]/40 hover:shadow-md"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
@@ -780,13 +780,13 @@ export default function PortfolioClient() {
                           />
                         </div>
                         <div>
-                          <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#65A30D]">
+                          <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B58900]">
                             {cert.issuer}
                           </span>
                           <span className="font-mono text-[11px] text-[#6D7665]">{cert.status}</span>
                         </div>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 text-[#6D7665] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#65A30D]" />
+                      <ArrowUpRight className="h-4 w-4 text-[#6D7665] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#B58900]" />
                     </div>
 
                     <div>
@@ -799,7 +799,7 @@ export default function PortfolioClient() {
                       <span className="rounded-md border border-[#141712]/10 bg-[#FFFFFF] px-2.5 py-0.5 font-mono text-[11px] text-[#4A5243]">
                         {cert.credentialId ? `ID · ${cert.credentialId}` : cert.tag}
                       </span>
-                      <span className="font-mono text-[11px] font-medium text-[#65A30D]">
+                      <span className="font-mono text-[11px] font-medium text-[#B58900]">
                         Show credential
                       </span>
                     </div>
@@ -813,7 +813,7 @@ export default function PortfolioClient() {
               <button
                 type="button"
                 onClick={() => setShowAllCerts((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-full border border-[#141712]/18 bg-white px-5 py-2.5 text-sm font-semibold text-[#141712] shadow-sm transition-all hover:border-[#65A30D] hover:text-[#65A30D]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#141712]/18 bg-white px-5 py-2.5 text-sm font-semibold text-[#141712] shadow-sm transition-all hover:border-[#B58900] hover:text-[#B58900]"
               >
                 <span>
                   {showAllCerts
@@ -876,7 +876,7 @@ export default function PortfolioClient() {
                                     href={item.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="shrink-0 rounded-full border border-[#141712]/12 px-2.5 py-1 font-mono text-[11px] font-medium text-[#65A30D] transition-colors hover:border-[#65A30D] hover:bg-[#65A30D] hover:text-white"
+                                    className="shrink-0 rounded-full border border-[#141712]/12 px-2.5 py-1 font-mono text-[11px] font-medium text-[#B58900] transition-colors hover:border-[#B58900] hover:bg-[#B58900] hover:text-white"
                                   >
                                     Verify ↗
                                   </a>
@@ -898,7 +898,7 @@ export default function PortfolioClient() {
         <section id="education" className="py-14 md:py-20">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-5 md:px-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
             <div>
-              <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#65A30D]">
+              <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#B58900]">
                 05 / EDUCATION
               </span>
               <h2 className="mb-6 font-display text-3xl tracking-tight sm:text-[2.4rem]">
@@ -914,14 +914,14 @@ export default function PortfolioClient() {
                       <h3 className="text-base font-semibold text-[#141712]">{edu.school}</h3>
                       <p className="mt-1 text-xs leading-relaxed text-[#4A5243]">{edu.degree}</p>
                     </div>
-                    <span className="font-mono text-xs font-medium text-[#65A30D]">{edu.year}</span>
+                    <span className="font-mono text-xs font-medium text-[#B58900]">{edu.year}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#65A30D]">
+              <span className="mb-2 block font-mono text-xs font-medium tracking-[0.14em] text-[#B58900]">
                 06 / LANGUAGES &amp; REACH
               </span>
               <h2 className="mb-6 font-display text-3xl tracking-tight sm:text-[2.4rem]">
@@ -937,13 +937,13 @@ export default function PortfolioClient() {
                       <span className="font-semibold text-[#141712]">{lang.name}</span>
                       <span className="font-mono text-xs text-[#6D7665]">{lang.level}</span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-[#F7FBE8]">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-[#FEFCE8]">
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: `${lang.pct}%` }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                        className="h-full rounded-full bg-gradient-to-r from-[#65A30D] to-[#A3E635]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#B58900] to-[#FACC15]"
                       />
                     </div>
                   </div>
@@ -954,15 +954,15 @@ export default function PortfolioClient() {
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-2xl border border-[#141712] bg-[#141712] p-5 text-[#FFFFFF] transition-transform hover:-translate-y-0.5 hover:border-[#65A30D]"
+                className="block rounded-2xl border border-[#141712] bg-[#141712] p-5 text-[#FFFFFF] transition-transform hover:-translate-y-0.5 hover:border-[#B58900]"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px] tracking-widest text-[#FFFFFF]/65">
                     DIRECT PROFILE
                   </span>
-                  <span className="text-xs font-semibold text-[#BEF264]">LinkedIn ↗</span>
+                  <span className="text-xs font-semibold text-[#FDE047]">LinkedIn ↗</span>
                 </div>
-                <div className="mt-1.5 mb-1 font-display text-3xl text-[#BEF264]">Let’s Connect</div>
+                <div className="mt-1.5 mb-1 font-display text-3xl text-[#FDE047]">Let’s Connect</div>
                 <p className="text-xs leading-relaxed text-[#FFFFFF]/80">
                   Open to strategic growth, search, and B2B marketing conversations across agtech, fintech, and SaaS.
                 </p>
@@ -995,14 +995,14 @@ export default function PortfolioClient() {
             >
               LinkedIn ↗
             </a>
-            <a href="#top" className="text-[#4A5243] hover:text-[#65A30D]">
+            <a href="#top" className="text-[#4A5243] hover:text-[#B58900]">
               Back to top ↑
             </a>
             <a
               href="/assets/Bhuban-Chand-CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#4A5243] hover:text-[#65A30D]"
+              className="text-[#4A5243] hover:text-[#B58900]"
             >
               CV (PDF) ↗
             </a>
