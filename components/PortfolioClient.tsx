@@ -639,9 +639,6 @@ export default function PortfolioClient() {
                   Skills &amp; Craft
                 </h2>
               </div>
-              <p className="max-w-[44ch] text-sm text-[#4A5243]">
-                Click any discipline card to highlight matching roles in the Career Trajectory above.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -701,7 +698,7 @@ export default function PortfolioClient() {
                     </span>
                     <h3 className="mt-1 mb-2 font-display text-2xl font-medium">{title}</h3>
                     <p className="mb-4 text-sm leading-relaxed text-[#4A5243]">{summary}</p>
-                    <div className="mb-5 flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-1.5">
                       {tokens.map((t) => (
                         <span
                           key={t}
@@ -711,9 +708,6 @@ export default function PortfolioClient() {
                         </span>
                       ))}
                     </div>
-                    <span className="mt-auto font-mono text-xs font-semibold text-[#65A30D]">
-                      {selected ? "Active filter · Click to clear ✓" : "Click to highlight matching roles →"}
-                    </span>
                   </motion.button>
                 );
               })}
