@@ -246,7 +246,16 @@
       const group = skillCard.dataset.skillGroup;
       activeSkillGroup = activeSkillGroup === group ? null : group;
 
-      skillCards.forEach((c) => c.classList.toggle('is-selected', c.dataset.skillGroup === activeSkillGroup));
+      skillCards.forEach((c) => {
+        const selected = c.dataset.skillGroup === activeSkillGroup;
+        c.classList.toggle('is-selected', selected);
+        const cue = c.querySelector('.skill-card__cue');
+        if (cue) {
+          cue.textContent = selected
+            ? 'Active filter · Click to clear ✓'
+            : 'Click to highlight matching roles →';
+        }
+      });
 
       expCards.forEach((expCard) => {
         if (!activeSkillGroup) {
