@@ -196,33 +196,37 @@ export default function PortfolioClient() {
       </AnimatePresence>
 
       <main>
-        {/* HERO SECTION */}
-        <section id="overview" className="py-10 md:py-16 lg:py-20">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-5 md:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        {/* HERO SECTION — Full-bleed Half-Left Dotted 3D Globe */}
+        <section
+          id="overview"
+          className="relative overflow-hidden bg-white py-8 sm:py-12 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-16"
+        >
+          {/* Giant Tilted Dotted 3D Globe emerging from the left (no box!) */}
+          <div className="-ml-16 mb-2 h-[300px] w-[350px] sm:-ml-20 sm:h-[370px] sm:w-[440px] lg:pointer-events-auto lg:absolute lg:-left-[210px] lg:top-1/2 lg:mb-0 lg:ml-0 lg:h-[660px] lg:w-[660px] lg:-translate-y-1/2 xl:-left-[150px] xl:h-[720px] xl:w-[720px]">
+            <GlobalFootprintGlobe selectedHub={selectedHub} onSelectHub={setSelectedHub} />
+          </div>
+
+          <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 md:px-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-3xl bg-white/80 backdrop-blur-[2px] lg:ml-auto lg:w-[58%] lg:bg-white/70 lg:p-4 xl:w-[54%]"
             >
-              <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#141712]/12 bg-white px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-[#141712]">
-                <span className="h-2 w-2 rounded-full bg-[#B58900]" />
-                AVAILABLE FOR STRATEGIC GROWTH · INDIA · REMOTE
-              </div>
-
-              <h1 className="mb-5 font-display text-[3.5rem] leading-[0.9] tracking-[-0.03em] sm:text-[4.6rem] lg:text-[5.5rem]">
+              <h1 className="mb-4 font-display text-[3.4rem] leading-[0.9] tracking-[-0.03em] sm:text-[4.6rem] lg:text-[5.4rem]">
                 <span className="block">Bhuban</span>
                 <span className="mt-[-0.18em] block pl-2 font-script text-[1.15em] font-normal tracking-normal text-[#B58900]">
                   Chand
                 </span>
               </h1>
 
-              <p className="mb-3.5 text-xl font-semibold tracking-tight text-[#141712] sm:text-2xl">
+              <p className="mb-3 text-xl font-semibold tracking-tight text-[#141712] sm:text-2xl">
                 Digital Growth Specialist &amp;
                 <br />
                 Marketing Strategist
               </p>
 
-              <p className="mb-6 max-w-[54ch] text-[15.5px] leading-relaxed text-[#4A5243]">
+              <p className="mb-5 max-w-[54ch] text-[15.5px] leading-relaxed text-[#4A5243]">
                 Helping <strong className="font-semibold text-[#141712]">agtech</strong>,{" "}
                 <strong className="font-semibold text-[#141712]">fintech</strong>, and{" "}
                 <strong className="font-semibold text-[#141712]">Zero Trust security</strong> teams turn search visibility and demand campaigns into measurable pipeline.
@@ -233,7 +237,7 @@ export default function PortfolioClient() {
               </p>
 
               {/* Promoted Key Stats */}
-              <div className="mb-7 grid grid-cols-3 gap-3 rounded-2xl border border-[#141712]/12 bg-white p-4 shadow-sm">
+              <div className="mb-5 grid grid-cols-3 gap-3 rounded-2xl border border-[#141712]/12 bg-white p-4 shadow-sm">
                 <div className="border-r border-[#141712]/10 pr-2">
                   <div className="font-display text-2xl font-medium text-[#B58900] sm:text-[28px]">28+</div>
                   <div className="mt-0.5 text-xs text-[#4A5243]">Countries Reached</div>
@@ -245,6 +249,41 @@ export default function PortfolioClient() {
                 <div className="pl-2">
                   <div className="font-display text-2xl font-medium text-[#B58900] sm:text-[28px]">56+</div>
                   <div className="mt-0.5 text-xs text-[#4A5243]">Certifications</div>
+                </div>
+              </div>
+
+              {/* Interactive Hub Selector + Current Role Strip */}
+              <div className="mb-6 rounded-2xl border border-[#B58900]/25 bg-[#FEFCE8]/85 p-3">
+                <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#6D7665]">
+                    Global Hubs:
+                  </span>
+                  {(Object.keys(HUB_DATA) as HubKey[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setSelectedHub(key)}
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-all ${
+                        selectedHub === key
+                          ? "border-[#141712] bg-[#141712] text-white"
+                          : "border-[#141712]/12 bg-white text-[#4A5243] hover:border-[#B58900]"
+                      }`}
+                    >
+                      {HUB_DATA[key].label}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 shadow-sm">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Briefcase className="h-4 w-4 shrink-0 text-[#B58900]" />
+                    <p className="truncate text-xs text-[#141712] sm:text-[13px]">
+                      <strong className="mr-1 font-semibold text-[#B58900]">{hub.prefix}</strong>
+                      <span>{hub.org}</span>
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-[#FDE047] bg-[#FEF9C3] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#856404]">
+                    {hub.status}
+                  </span>
                 </div>
               </div>
 
@@ -266,63 +305,6 @@ export default function PortfolioClient() {
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
-            </motion.div>
-
-            {/* Right: 3D Three.js Global Footprint Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-[22px] border border-[#141712]/12 bg-white p-5 shadow-[0_18px_42px_-12px_rgba(23,20,18,0.1)] sm:p-6"
-            >
-              <div className="mb-2 text-center">
-                <span className="block text-xs font-semibold tracking-[0.24em] text-[#141712]">
-                  GLOBAL FOOTPRINT
-                </span>
-                <div className="relative mx-auto mt-3 h-px w-3/4 bg-[#141712]/12">
-                  <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B58900]" />
-                </div>
-              </div>
-
-              {/* Three.js / React Three Fiber Interactive 3D Globe */}
-              <GlobalFootprintGlobe selectedHub={selectedHub} onSelectHub={setSelectedHub} />
-
-              {/* Hub Selector Pills */}
-              <div className="mb-3 flex justify-center gap-1.5">
-                {(Object.keys(HUB_DATA) as HubKey[]).map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setSelectedHub(key)}
-                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-all ${
-                      selectedHub === key
-                        ? "border-[#141712] bg-[#141712] text-white"
-                        : "border-[#141712]/12 bg-[#FFFFFF] text-[#4A5243] hover:border-[#141712]/30"
-                    }`}
-                  >
-                    {HUB_DATA[key].label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Current Role Banner */}
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#B58900]/15 bg-[#B58900]/[0.065] px-3.5 py-2.5">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#B58900]/20 bg-white text-[#B58900]">
-                    <Briefcase className="h-4 w-4" />
-                  </div>
-                  <p className="truncate text-xs text-[#141712] sm:text-[13px]">
-                    <strong className="mr-1 font-semibold text-[#B58900]">{hub.prefix}</strong>
-                    <span>{hub.org}</span>
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-full border border-[#B58900]/20 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#B58900]">
-                  {hub.status}
-                </span>
-              </div>
-              <p className="mt-2.5 text-center font-mono text-[11px] text-[#6D7665]">
-                Drag globe to rotate · Click any hub to inspect role
-              </p>
             </motion.div>
           </div>
         </section>
