@@ -201,8 +201,8 @@ export default function PortfolioClient() {
           id="overview"
           className="relative overflow-hidden bg-white py-8 sm:py-12 lg:flex lg:min-h-[calc(100vh-72px)] lg:items-center lg:py-16"
         >
-          {/* Giant Tilted Dotted 3D Globe emerging from the left (no box!) */}
-          <div className="-ml-16 mb-2 h-[300px] w-[350px] sm:-ml-20 sm:h-[370px] sm:w-[440px] lg:pointer-events-auto lg:absolute lg:-left-[210px] lg:top-1/2 lg:mb-0 lg:ml-0 lg:h-[660px] lg:w-[660px] lg:-translate-y-1/2 xl:-left-[150px] xl:h-[720px] xl:w-[720px]">
+          {/* Giant Tilted Dotted 3D Globe emerging from the left (square aspect-ratio so never egg-shaped!) */}
+          <div className="pointer-events-auto -ml-20 -mt-10 mb-2 aspect-square h-[310px] w-[310px] sm:-ml-24 sm:-mt-12 sm:h-[400px] sm:w-[400px] lg:absolute lg:-left-[230px] lg:top-1/2 lg:mb-0 lg:ml-0 lg:mt-0 lg:h-[700px] lg:w-[700px] lg:-translate-y-1/2 xl:-left-[180px] xl:h-[780px] xl:w-[780px]">
             <GlobalFootprintGlobe selectedHub={selectedHub} onSelectHub={setSelectedHub} />
           </div>
 
