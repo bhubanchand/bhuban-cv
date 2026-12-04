@@ -33,9 +33,11 @@ function createArcPoints(start: THREE.Vector3, end: THREE.Vector3, radius: numbe
 function HollowDottedContinents({
   radius,
   hoverPointRef,
+  isDark,
 }: {
   radius: number;
   hoverPointRef: React.MutableRefObject<THREE.Vector3>;
+  isDark: boolean;
 }) {
   const { gl } = useThree();
   const dpr = gl.getPixelRatio();
@@ -59,9 +61,9 @@ function HollowDottedContinents({
         uniforms: {
           uPixelRatio: { value: dpr },
           uHover: { value: new THREE.Vector3(99, 99, 99) },
-          uColorFront: { value: new THREE.Color("#B8890A") },
-          uColorBright: { value: new THREE.Color("#FACC15") },
-          uColorBack: { value: new THREE.Color("#E5D59B") },
+          uColorFront: { value: new THREE.Color(isDark ? "#FACC15" : "#B8890A") },
+          uColorBright: { value: new THREE.Color(isDark ? "#FEF08A" : "#FACC15") },
+          uColorBack: { value: new THREE.Color(isDark ? "#5C4B12" : "#E5D59B") },
         },
         vertexShader: `
           uniform float uPixelRatio;
@@ -116,6 +118,9 @@ function HollowDottedContinents({
 
   useFrame(() => {
     material.uniforms.uHover.value.lerp(hoverPointRef.current, 0.2);
+    material.uniforms.uColorFront.value.set(isDark ? "#FACC15" : "#B8890A");
+    material.uniforms.uColorBright.value.set(isDark ? "#FEF08A" : "#FACC15");
+    material.uniforms.uColorBack.value.set(isDark ? "#5C4B12" : "#E5D59B");
   });
 
   return <points geometry={geometry} material={material} />;
@@ -189,9 +194,11 @@ function PulsingBeacon({
 function HollowGlobeScene({
   selectedHub,
   onSelectHub,
+  isDark,
 }: {
   selectedHub: HubKey;
   onSelectHub: (k: HubKey) => void;
+  isDark: boolean;
 }) {
   const spinRef = useRef<THREE.Group>(null);
   const hoverPointRef = useRef(new THREE.Vector3(99, 99, 99));
@@ -245,14 +252,14 @@ function HollowGlobeScene({
         </mesh>
 
         {/* Hollow Dotted Continents (NO solid sphere inside!) */}
-        <HollowDottedContinents radius={radius} hoverPointRef={hoverPointRef} />
+        <HollowDottedContinents radius={radius} hoverPointRef={hoverPointRef} isDark={isDark} />
 
         {/* Great-Circle Arcs + Animated Pulses */}
         {arcs.map((pts, idx) => (
           <React.Fragment key={idx}>
             <Line
               points={pts}
-              color="#CA9A04"
+              color={isDark ? "#FACC15" : "#CA9A04"}
               lineWidth={1.8}
               transparent
               opacity={0.75}
@@ -275,7 +282,9 @@ function HollowGlobeScene({
                 }}
               >
                 <sphereGeometry args={[isSelected ? 0.055 : 0.04, 16, 16]} />
-                <meshBasicMaterial color={isSelected ? "#B58900" : "#141712"} />
+                <meshBasicMaterial
+                  color={isSelected ? "#FACC15" : isDark ? "#FFFFFF" : "#141712"}
+                />
               </mesh>
             </React.Fragment>
           );
@@ -288,9 +297,11 @@ function HollowGlobeScene({
 export default function GlobalFootprintGlobe({
   selectedHub,
   onSelectHub,
+  isDark = false,
 }: {
   selectedHub: HubKey;
   onSelectHub: (k: HubKey) => void;
+  isDark?: boolean;
 }) {
   return (
     <div className="aspect-square h-full w-full cursor-grab active:cursor-grabbing">
@@ -299,7 +310,7 @@ export default function GlobalFootprintGlobe({
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
       >
-        <HollowGlobeScene selectedHub={selectedHub} onSelectHub={onSelectHub} />
+        <HollowGlobeScene selectedHub={selectedHub} onSelectHub={onSelectHub} isDark={isDark} />
         <OrbitControls
           enableZoom={false}
           enablePan={false}
