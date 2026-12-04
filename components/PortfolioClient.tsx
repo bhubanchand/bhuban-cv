@@ -140,7 +140,11 @@ export default function PortfolioClient() {
       if (expFilter === "all" && expSectionRef.current && expTrackRef.current) {
         const track = expTrackRef.current;
         const container = expSectionRef.current;
-        const getScrollDistance = () => Math.max(0, track.scrollWidth - container.clientWidth + 80);
+        const getScrollDistance = () => {
+          const parentWidth = track.parentElement?.clientWidth || container.clientWidth;
+          // Account for container horizontal padding (80px) + 24px breathing room after last card
+          return Math.max(0, track.scrollWidth - parentWidth + 104);
+        };
 
         if (getScrollDistance() > 40) {
           gsap.to(track, {
@@ -149,7 +153,7 @@ export default function PortfolioClient() {
             scrollTrigger: {
               trigger: container,
               pin: true,
-              scrub: 0.8,
+              scrub: 0.75,
               start: "top top",
               end: () => `+=${getScrollDistance()}`,
               invalidateOnRefresh: true,
@@ -516,12 +520,13 @@ export default function PortfolioClient() {
             <div ref={pillarsRef} className="flex flex-col gap-5 md:gap-7">
               {/* Pillar 1 */}
               <motion.article
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5 }}
-                style={{ top: "92px" }}
-                className="pillar-stack-card flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#B58900] bg-white p-6 shadow-md dark:border-white/10 dark:border-l-[#FACC15] dark:bg-[#161616] md:sticky md:p-8"
+                initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileTap={{ scale: 0.985 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ type: "spring", stiffness: 220, damping: 24 }}
+                style={{ top: "86px" }}
+                className="pillar-stack-card sticky flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#B58900] bg-white p-6 shadow-md dark:border-white/10 dark:border-l-[#FACC15] dark:bg-[#161616] md:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -544,12 +549,13 @@ export default function PortfolioClient() {
 
               {/* Pillar 2 */}
               <motion.article
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: 0.05 }}
-                style={{ top: "108px" }}
-                className="pillar-stack-card flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#B58900] bg-white p-6 shadow-md dark:border-white/10 dark:border-l-[#FACC15] dark:bg-[#161616] md:sticky md:p-8"
+                initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileTap={{ scale: 0.985 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ type: "spring", stiffness: 220, damping: 24, delay: 0.04 }}
+                style={{ top: "98px" }}
+                className="pillar-stack-card sticky flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#B58900] bg-white p-6 shadow-md dark:border-white/10 dark:border-l-[#FACC15] dark:bg-[#161616] md:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -572,12 +578,13 @@ export default function PortfolioClient() {
 
               {/* Pillar 3 */}
               <motion.article
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: 0.08 }}
-                style={{ top: "124px" }}
-                className="pillar-stack-card flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#EAB308] bg-white p-6 shadow-md dark:border-white/10 dark:border-l-[#FACC15] dark:bg-[#161616] md:sticky md:p-8"
+                initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileTap={{ scale: 0.985 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ type: "spring", stiffness: 220, damping: 24, delay: 0.08 }}
+                style={{ top: "110px" }}
+                className="pillar-stack-card sticky flex flex-col justify-between gap-3 rounded-2xl border border-[#141712]/12 border-l-4 border-l-[#EAB308] bg-white p-6 shadow-md dark:border-white/10 dark:border-l-[#FACC15] dark:bg-[#161616] md:p-8"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -600,15 +607,16 @@ export default function PortfolioClient() {
 
               {/* Pillar 4 */}
               <motion.a
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                style={{ top: "140px" }}
+                initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileTap={{ scale: 0.985 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ type: "spring", stiffness: 220, damping: 24, delay: 0.1 }}
+                style={{ top: "122px" }}
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pillar-stack-card flex flex-col justify-between gap-3 rounded-2xl border border-[#141712] bg-[#141712] p-6 text-[#FFFFFF] shadow-lg transition-colors hover:border-[#FACC15] dark:border-white/15 dark:bg-[#1B1B1A] md:sticky md:p-8"
+                className="pillar-stack-card sticky flex flex-col justify-between gap-3 rounded-2xl border border-[#141712] bg-[#141712] p-6 text-[#FFFFFF] shadow-lg transition-colors hover:border-[#FACC15] dark:border-white/15 dark:bg-[#1B1B1A] md:p-8"
               >
                 <div className="flex items-center justify-between">
                   <span className="rounded-full bg-[#FDE047]/15 px-3 py-1 font-mono text-[11px] tracking-widest text-[#FDE047]">
@@ -674,20 +682,35 @@ export default function PortfolioClient() {
               ))}
             </div>
 
-            {/* Horizontal Sliding Track on Desktop (when All Roles), Vertical Stack on Mobile/Filtered */}
+            {/* Mobile Swipe Hint */}
+            {expFilter === "all" && (
+              <div className="mb-3 flex items-center justify-between md:hidden">
+                <span className="font-mono text-[11px] font-medium text-[#6D7665] dark:text-[#A0A0A0]">
+                  Swipe cards to explore →
+                </span>
+                <span className="font-mono text-[11px] text-[#B58900] dark:text-[#FACC15]">
+                  {filteredExperiences.length} roles
+                </span>
+              </div>
+            )}
+
+            {/* Horizontal Swipeable Deck on Mobile + GSAP Pinned Horizontal Track on Desktop */}
             <div
               ref={expTrackRef}
-              className={`flex flex-col gap-5 ${
-                expFilter === "all" ? "md:flex-row md:items-stretch md:gap-6" : ""
+              className={`flex gap-4 ${
+                expFilter === "all"
+                  ? "-mx-5 flex-row snap-x snap-mandatory overflow-x-auto px-5 pb-4 md:mx-0 md:snap-none md:items-stretch md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+                  : "flex-col gap-5"
               }`}
             >
               {filteredExperiences.map((exp, idx) => (
                 <motion.article
                   key={exp.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.25) }}
+                  initial={{ opacity: 0, y: 26, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  whileTap={{ scale: 0.985 }}
+                  viewport={{ once: true, margin: "-30px" }}
+                  transition={{ type: "spring", stiffness: 220, damping: 24, delay: Math.min(idx * 0.05, 0.2) }}
                   style={{
                     background: isDark
                       ? `linear-gradient(135deg, rgba(${exp.brandRgb}, 0.07), rgba(${exp.brandRgb}, 0.03)), #161616`
@@ -697,7 +720,9 @@ export default function PortfolioClient() {
                       : `rgba(${exp.brandRgb}, 0.16)`,
                   }}
                   className={`flex flex-col justify-between rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md sm:p-7 ${
-                    expFilter === "all" ? "md:w-[440px] md:shrink-0 lg:w-[480px]" : ""
+                    expFilter === "all"
+                      ? "w-[86vw] shrink-0 snap-center sm:w-[74vw] md:w-[440px] lg:w-[480px]"
+                      : ""
                   } ${exp.current ? "border-l-4 border-l-[#B58900] dark:border-l-[#FACC15]" : ""}`}
                 >
                   <div>
